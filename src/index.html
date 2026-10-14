@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pomodoro Tamagotchi</title>
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+
+  <div id="device">
+
+    <!-- Painel de configurações (cobre o device inteiro) -->
+    <div id="settings-panel" class="hidden">
+        <p class="settings-title">CONFIG</p>
+
+        <div class="settings-row">
+          <span>FOCO</span>
+          <div class="stepper">
+            <button class="step-btn" data-key="focus" data-delta="-1">−</button>
+            <span id="val-focus"></span>
+            <button class="step-btn" data-key="focus" data-delta="1">+</button>
+          </div>
+          <span>min</span>
+        </div>
+
+        <div class="settings-row">
+          <span>PAUSA</span>
+          <div class="stepper">
+            <button class="step-btn" data-key="short" data-delta="-1">−</button>
+            <span id="val-short"></span>
+            <button class="step-btn" data-key="short" data-delta="1">+</button>
+          </div>
+          <span>min</span>
+        </div>
+
+        <div class="settings-row">
+          <span>LONGA</span>
+          <div class="stepper">
+            <button class="step-btn" data-key="long" data-delta="-1">−</button>
+            <span id="val-long"></span>
+            <button class="step-btn" data-key="long" data-delta="1">+</button>
+          </div>
+          <span>min</span>
+        </div>
+
+        <div class="settings-row">
+          <span>VOL</span>
+          <input id="volume-slider" type="range" min="0" max="100" step="5" />
+        </div>
+
+        <div class="settings-divider"></div>
+
+        <button id="btn-reset-pet">RESETAR PET</button>
+        <button id="btn-close-settings">FECHAR</button>
+    </div>
+
+    <div id="screen-wrapper">
+      <canvas id="screen" width="200" height="150"></canvas>
+
+      <!-- Notificação (fim de sessão / fim de pausa) -->
+      <div id="notification" class="hidden">
+        <p id="notification-msg"></p>
+        <button id="notification-btn"></button>
+      </div>
+    </div>
+
+    <div id="device-buttons">
+      <button class="device-btn" id="btn-action" title="Iniciar / Pausar">▶</button>
+      <button class="device-btn" id="btn-skip"   title="Pular / Encerrar">⏭</button>
+      <button class="device-btn" id="btn-settings" title="Configurações">⚙</button>
+    </div>
+
+  </div>
+
+  <script src="js/app.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+*.egg-info/
+
+# Build / empacotamento (o .spec é versionado de propósito)
+build/
+dist/
+*.dmg
+
+# Segredos e credenciais
+.env
+.env.*
+*.pem
+*.key
+*.p12
+
+# IDE / ferramentas locais
+.vscode/
+.idea/
+.claude/
+
+# Material local que não deve ir pro repositório público
+# moodboard com arte de terceiros (direitos autorais)
+docs/referencias/
+# projeto de hardware separado
+tamagotchi-fisico/
+# documentos de outros projetos
+relatorio-*

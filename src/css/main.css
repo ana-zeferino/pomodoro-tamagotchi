@@ -1,0 +1,291 @@
+@font-face {
+  font-family: 'Press Start 2P';
+  src: url('../assets/fonts/PressStart2P.ttf') format('truetype');
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 420px;
+  height: 620px;
+  overflow: hidden;
+  background: transparent;
+  user-select: none;
+}
+
+/* ── Device ── */
+#device {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 340px;
+  height: 520px;
+  background: url('../assets/device/device_frame.png') no-repeat center / contain;
+  image-rendering: pixelated;
+  /* remove placeholder */
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  -webkit-app-region: drag;
+  cursor: grab;
+  position: relative;
+}
+
+#device:active {
+  cursor: grabbing;
+}
+
+button,
+canvas,
+#screen-wrapper {
+  -webkit-app-region: no-drag;
+  cursor: pointer;
+}
+
+/* ── Tela — posicionada sobre o buraco do frame ── */
+#screen-wrapper {
+  position: absolute;
+  top: 174px;
+  left: 62px;
+  width: 209px;
+  height: 160px;
+  background: url('../assets/device/screen_bg.png') no-repeat center / cover;
+  image-rendering: pixelated;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: hidden;
+}
+
+#screen {
+  image-rendering: pixelated;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+}
+
+/* ── Notificação ── */
+#notification {
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px;
+  text-align: center;
+}
+
+#notification.hidden {
+  display: none;
+}
+
+#notification-msg {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 7px;
+  color: #1a3a1a;
+  line-height: 1.6;
+}
+
+#notification-btn {
+  padding: 6px 12px;
+  background: transparent;
+  border: 2px solid #1a3a1a;
+  border-radius: 4px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 6px;
+  color: #1a3a1a;
+  cursor: pointer;
+  image-rendering: pixelated;
+  transition: transform 0.08s;
+}
+
+#notification-btn:active {
+  transform: translateY(2px);
+}
+
+/* Pulsa o texto quando notificação urgente (fim de pausa) */
+#notification.urgent #notification-msg {
+  animation: urgent-blink 0.8s step-end infinite;
+}
+
+@keyframes urgent-blink {
+  50% { opacity: 0; }
+}
+
+/* ── Painel de configurações (cobre o device inteiro) ── */
+#settings-panel {
+  position: absolute;
+  inset: 0;
+  border-radius: 36px 36px 56px 56px;
+  background: rgba(255, 240, 252, 0.98);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 6px;
+  color: #7c3d84;
+}
+
+#settings-panel.hidden {
+  display: none;
+}
+
+.settings-title {
+  font-size: 8px;
+  margin-bottom: 4px;
+  letter-spacing: 2px;
+}
+
+.settings-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  justify-content: space-between;
+}
+
+.settings-row span {
+  min-width: 36px;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.stepper span {
+  min-width: 20px;
+  text-align: center;
+  font-size: 8px;
+  color: #3a0060;
+}
+
+.step-btn {
+  width: 20px;
+  height: 20px;
+  background: #e8b4f0;
+  border: 2px solid #9060c0;
+  border-radius: 4px;
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+  color: #3a0060;
+}
+
+.step-btn:active {
+  background: #c8a0e8;
+}
+
+#volume-slider {
+  width: 90px;
+  accent-color: #9060c0;
+  cursor: pointer;
+}
+
+.settings-divider {
+  width: 80%;
+  height: 2px;
+  background: #e0b0f0;
+  margin: 4px 0;
+}
+
+#btn-reset-pet {
+  padding: 5px 10px;
+  background: #f9c0c0;
+  border: 2px solid #c06060;
+  border-radius: 6px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 6px;
+  color: #600000;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #a04040;
+}
+
+#btn-reset-pet:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #a04040;
+}
+
+#btn-close-settings {
+  padding: 5px 10px;
+  background: #c8a0e8;
+  border: 2px solid #9060c0;
+  border-radius: 6px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 6px;
+  color: #3a0060;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #7040a0;
+}
+
+#btn-close-settings:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #7040a0;
+}
+
+/* ── Botões físicos — centralizados abaixo da tela ── */
+#device-buttons {
+  position: absolute;
+  bottom: 75px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 20px;
+}
+
+.device-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  font-size: 18px;
+  border: 3px solid;
+  transition: transform 0.08s, box-shadow 0.08s;
+  -webkit-app-region: no-drag;
+}
+
+.device-btn:nth-child(1) {
+  background: #8ecfee;
+  border-color: #5aaace;
+  box-shadow: 0 4px 0 #4080a0;
+}
+
+.device-btn:nth-child(2) {
+  background: #f9e07a;
+  border-color: #c8a820;
+  box-shadow: 0 4px 0 #a08010;
+}
+
+.device-btn:nth-child(3) {
+  background: #c8a0e8;
+  border-color: #9060c0;
+  box-shadow: 0 4px 0 #7040a0;
+}
+
+.device-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.3);
+}
+
+.device-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
